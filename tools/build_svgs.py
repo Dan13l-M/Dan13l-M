@@ -216,48 +216,51 @@ MOTION = (
 def svg(w: int, h: int, body: str, title: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}" role="img" aria-label="{title}" shape-rendering="crispEdges">'
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
         f"<title>{title}</title>{MOTION}{body}</svg>\n"
     )
 
 
 def banner(t: dict) -> str:
-    w, h = 880, 250
+    # Diseño simétrico: zona izquierda (cruceta) y derecha (botones) del mismo ancho,
+    # sin texto de 1px ni scanlines, para que se lea bien al encogerse en el celular.
+    w, h = 880, 260
+    sx, sy, sw, sh = 176, 32, 528, 196          # pantalla
+    bx0, bx1 = sx - 20, sx + sw + 20            # bisel 156..724
+    left_c = (4 + bx0) // 2                     # centro de la zona izquierda
+    right_c = (bx1 + w - 4) // 2                # centro de la zona derecha
+    soft = ' shape-rendering="geometricPrecision"'
     p = []
     # carcasa horizontal
-    p.append(f'<rect x="4" y="4" width="{w-8}" height="{h-8}" rx="22" fill="{t["body"]}" stroke="{t["body_edge"]}" stroke-width="4"/>')
+    p.append(f'<rect{soft} x="4" y="4" width="{w-8}" height="{h-8}" rx="24" fill="{t["body"]}" stroke="{t["body_edge"]}" stroke-width="4"/>')
     # bisel + pantalla
-    sx, sy, sw, sh = 150, 26, 580, 198
-    p.append(f'<rect x="{sx-18}" y="{sy-14}" width="{sw+36}" height="{sh+28}" rx="14" fill="{t["bezel"]}"/>')
+    p.append(f'<rect{soft} x="{bx0}" y="{sy-16}" width="{bx1-bx0}" height="{sh+32}" rx="14" fill="{t["bezel"]}"/>')
     p.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{t["screen"]}"/>')
     # LED
-    p.append(f'<rect class="blink" x="{sx-12}" y="{sy+6}" width="6" height="6" fill="{t["led"]}"/>')
+    p.append(f'<rect class="blink" x="{bx0+6}" y="{sy+8}" width="8" height="8" fill="{t["led"]}"/>')
     # contenido de pantalla
-    p.append(pixel_text("DANIEL MONTAÑO", sx + 22, sy + 30, 4, t["ink"]))
-    p.append(pixel_text("BACKEND PYTHON · APPS FLUTTER", sx + 22, sy + 80, 2, t["ink2"]))
-    p.append(pixel_text("LLMS EN PRODUCTOS REALES", sx + 22, sy + 102, 2, t["ink2"]))
-    p.append(pixel_text("MORELIA, MX", sx + 22, sy + 124, 2, t["ink2"]))
-    p.append(f'<rect x="{sx+22}" y="{sy+150}" width="{text_width("PRESS START", 2)+16}" height="1" fill="{t["ink3"]}"/>')
-    p.append(pixel_text("▶ PRESS START", sx + 22, sy + 162, 2, t["ink"], "blink"))
-    p.append(sprite(DAN, sx + sw - 158, sy + 44, 4, t["dan"]))
-    p.append(f'<g class="bob">{sprite(MOCHI, sx + sw - 84, sy + 116, 4, t["mochi"])}</g>')
-    p.append(pixel_text("DAN + MOCHI", sx + sw - 162, sy + 186, 1, t["ink2"]))
-    # scanlines
-    p.append(
-        f'<g opacity=".35" fill="{t["scan"]}">'
-        + "".join(f'<rect x="{sx}" y="{y}" width="{sw}" height="1"/>' for y in range(sy + 1, sy + sh, 3))
-        + "</g>"
-    )
-    # cruceta
-    cx, cy = 70, 125
+    tx = sx + 24
+    p.append(pixel_text("DANIEL MONTAÑO", tx, sy + 28, 4, t["ink"]))
+    p.append(pixel_text("BACKEND PYTHON", tx, sy + 80, 2, t["ink2"]))
+    p.append(pixel_text("APPS FLUTTER", tx, sy + 100, 2, t["ink2"]))
+    p.append(pixel_text("LLMS EN PRODUCTOS REALES", tx, sy + 120, 2, t["ink2"]))
+    p.append(pixel_text("MORELIA, MX", tx, sy + 140, 2, t["ink2"]))
+    p.append(pixel_text("▶ PRESS START", tx, sy + 168, 2, t["ink"], "blink"))
+    # Dan y Mochi, con los pies en la misma línea
+    floor = sy + sh - 16
+    dan_x = sx + sw - 24 - 64 - 8 - 72
+    p.append(sprite(DAN, dan_x, floor - 35 * 4, 4, t["dan"]))
+    p.append(f'<g class="bob">{sprite(MOCHI, dan_x + 72 + 8, floor - 14 * 4, 4, t["mochi"])}</g>')
+    # cruceta, centrada en su zona
+    cx, cy = left_c, h // 2
     p.append(f'<path fill="{t["pad"]}" d="M{cx-12} {cy-36}h24v24h24v24h-24v24h-24v-24h-24v-24h24z"/>')
-    # botones A/B
-    for bx, by, lab in ((790, 105, "A"), (760, 140, "B")):
-        p.append(f'<rect x="{bx-17}" y="{by-17}" width="34" height="34" rx="17" fill="{t["btn"]}"/>')
-        p.append(pixel_text(lab, bx - 4, by + 22, 2, t["label"]))
-    # rótulo
-    p.append(pixel_text("DAN BOY", 760, 200, 2, t["label"]))
-    p.append(pixel_text("MATCHA", 766, 218, 1, t["label"]))
+    # botones A/B, centrados en su zona y lejos del bisel
+    for bx, by, lab in ((right_c + 24, 92, "A"), (right_c - 24, 124, "B")):
+        p.append(f'<circle{soft} cx="{bx}" cy="{by}" r="18" fill="{t["btn"]}"/>')
+        p.append(pixel_text(lab, bx - 5, by + 24, 2, t["label"]))
+    # rótulo, centrado bajo los botones
+    for txt, y in (("DAN BOY", 184), ("MATCHA", 206)):
+        p.append(pixel_text(txt, right_c - text_width(txt, 2) // 2, y, 2, t["label"]))
     return svg(w, h, "".join(p), "Daniel Montaño en pixel art junto a Mochi · Backend Python y apps Flutter")
 
 
