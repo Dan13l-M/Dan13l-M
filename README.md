@@ -1,28 +1,20 @@
-<!-- Perfil Dan13l-M · Game Boy Matcha (banner) + Quest Log (cuerpo).
-     Los SVG de assets/ salen de tools/build_svgs.py; el mapa de contribuciones,
-     de .github/workflows/snake.yml (rama output). Cada imagen trae versión clara y oscura. -->
+<!-- Perfil Dan13l-M · "cuadritos": el nombre sale del grafo de contribuciones y Mochi está hecho de los mismos cuadros.
+     Los SVG de assets/ salen de tools/build_svgs.py. Cada imagen trae versión clara y oscura. -->
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Banner tipo Game Boy en verdes matcha: yo en pixel art junto a Mochi, mi mascota virtual, con mi nombre y mi rol: backend Python y apps Flutter.">
+  <img src="assets/banner-light.svg" width="100%" alt="Grafo de contribuciones de GitHub del que se enciende el nombre Daniel cuadro por cuadro, con Mochi, mi mascota virtual, hecho de los mismos cuadritos y saludando: ¡Hola!">
 </picture>
-
-# Daniel Montaño Arreola
 
 **Backend Python · apps Flutter · LLMs dentro de productos reales**<br>
 Morelia, México · Ingeniería en Desarrollo de Software, UnADM (termino en diciembre de 2027)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0f380f?style=for-the-badge&logo=linkedin&logoColor=cfe08a)](https://www.linkedin.com/in/daniel-montaño-)
-[![Email](https://img.shields.io/badge/Email-0f380f?style=for-the-badge&logo=gmail&logoColor=cfe08a)](mailto:arreoladaniel9825@gmail.com)
+[![Email](https://img.shields.io/badge/Email-2ea043?style=for-the-badge&logo=gmail&logoColor=white)](mailto:arreoladaniel9825@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-2ea043?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/daniel-montaño-)
 
 </div>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-ficha-dark.svg">
-  <img src="assets/sec-ficha-light.svg" width="100%" alt="Ficha del personaje">
-</picture>
 
 Construyo backends en **Python + FastAPI** con PostgreSQL, y apps en **Flutter**. Me gusta meter LLMs en productos que la gente usa todos los días, con cuotas, respaldo entre proveedores y la llave del proveedor siempre del lado del servidor. Los tests y el tipado estricto son mi armadura.
 
@@ -34,7 +26,7 @@ Construyo backends en **Python + FastAPI** con PostgreSQL, y apps en **Flutter**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sec-misiones-dark.svg">
-  <img src="assets/sec-misiones-light.svg" width="100%" alt="Registro de misiones">
+  <img src="assets/sec-misiones-light.svg" width="100%" alt="Misiones">
 </picture>
 
 <table>
@@ -43,7 +35,7 @@ Construyo backends en **Python + FastAPI** con PostgreSQL, y apps en **Flutter**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quest-mochi-dark.svg">
-  <img src="assets/quest-mochi-light.svg" width="100%" alt="Mochi, misión legendaria, en curso">
+  <img src="assets/quest-mochi-light.svg" width="100%" alt="Mochi, misión legendaria">
 </picture>
 
 Agenda con mascota virtual que te recuerda tus pendientes. App **Flutter local-first** y un backend **FastAPI** que convierte un pedido como “rutina de pierna, 45 min, tengo mancuernas” en una tarea con subtareas, con códigos de invitación y límites diarios.
@@ -58,7 +50,7 @@ Agenda con mascota virtual que te recuerda tus pendientes. App **Flutter local-f
 <a href="https://github.com/Dan13l-M/todo-fit-plus-showcase">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quest-todofit-dark.svg">
-  <img src="assets/quest-todofit-light.svg" width="100%" alt="ToDo-Fit Plus, misión épica, backend en vivo">
+  <img src="assets/quest-todofit-light.svg" width="100%" alt="ToDo Fit Plus, misión épica">
 </picture>
 </a>
 
@@ -75,7 +67,7 @@ App móvil que junta tareas tipadas (entreno, nutrición, medidas, metas) con ru
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quest-edumaestro-dark.svg">
-  <img src="assets/quest-edumaestro-light.svg" width="100%" alt="EduMaestro, misión rara, en curso">
+  <img src="assets/quest-edumaestro-light.svg" width="100%" alt="EduMaestro, misión rara">
 </picture>
 
 SaaS para maestros de primaria en México: planeaciones, ejercicios y exportación, con IA. **Next.js + TypeScript**, Prisma y Supabase, con proveedores de IA intercambiables.
@@ -90,11 +82,11 @@ SaaS para maestros de primaria en México: planeaciones, ejercicios y exportaci�
 <a href="https://github.com/NousResearch/hermes-agent/pull/149340">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quest-opensource-dark.svg">
-  <img src="assets/quest-opensource-light.svg" width="100%" alt="Open source, side quest, dos pull requests abiertos">
+  <img src="assets/quest-opensource-light.svg" width="100%" alt="Open source, en curso">
 </picture>
 </a>
 
-Leo el código ajeno con calma antes de tocarlo.
+Arreglos concretos en proyectos de otras personas, ajustados a cómo trabaja cada repo.
 
 - [**hermes-agent** #149340](https://github.com/NousResearch/hermes-agent/pull/149340): mantiene sincronizados los bloques de Anthropic cuando se renombran los ids de herramientas.
 - [**koni_archive** #3](https://github.com/zenbaku/koni_archive/pull/3): decodifica bloques sólidos de RAR5 más grandes que el diccionario.
@@ -112,33 +104,36 @@ Leo el código ajeno con calma antes de tocarlo.
   <img src="assets/sec-inventario-light.svg" width="100%" alt="Inventario">
 </picture>
 
-![Python](https://img.shields.io/badge/Python-0f380f?style=flat-square&logo=python&logoColor=cfe08a)
-![FastAPI](https://img.shields.io/badge/FastAPI-0f380f?style=flat-square&logo=fastapi&logoColor=cfe08a)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0f380f?style=flat-square&logo=postgresql&logoColor=cfe08a)
-![Flutter](https://img.shields.io/badge/Flutter%20·%20Dart-0f380f?style=flat-square&logo=flutter&logoColor=cfe08a)
-![TypeScript](https://img.shields.io/badge/TypeScript%20·%20Next.js-0f380f?style=flat-square&logo=typescript&logoColor=cfe08a)
+![Python](https://img.shields.io/badge/Python-2ea043?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-2ea043?style=flat-square&logo=fastapi&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-2ea043?style=flat-square&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-2ea043?style=flat-square&logo=dart&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-2ea043?style=flat-square&logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-2ea043?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2ea043?style=flat-square&logo=docker&logoColor=white)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sec-logros-dark.svg">
-  <img src="assets/sec-logros-light.svg" width="100%" alt="Logros desbloqueados">
+  <img src="assets/sec-logros-light.svg" width="100%" alt="Logros">
 </picture>
 
 - **78 PRs fusionados** en Mochi y 24 en su API
 - **mypy strict** en la API de Mochi, sin excusas
-- **CI que bloquea el merge** en ToDo-Fit Plus: pytest en el backend y tsc en la app
+- **CI que bloquea el merge** en ToDo Fit Plus: pytest en el backend y tsc en la app
 - **PRs open source** enviados a Nous Research (hermes-agent) y a koni_archive
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-mapa-dark.svg">
-  <img src="assets/sec-mapa-light.svg" width="100%" alt="Mapa de aventura">
-</picture>
+<br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dan13l-M/Dan13l-M/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Dan13l-M/Dan13l-M/output/snake-light.svg" width="100%" alt="Mi gráfica real de contribuciones en verdes matcha, recorrida por una serpiente pixel.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/colaborar-dark.svg">
+  <img src="assets/colaborar-light.svg" width="100%" alt="¿Quieres colaborar? Mándame un correo">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" width="100%" alt="Press start: abierto a colaborar en open source.">
-</picture>
+<div align="center">
+
+Si tienes un proyecto o un repo open source donde te pueda echar la mano, mándame un correo y lo platicamos.
+
+[![Mándame un correo](https://img.shields.io/badge/Mándame%20un%20correo-2ea043?style=for-the-badge&logo=gmail&logoColor=white)](mailto:arreoladaniel9825@gmail.com)<br>
+<sub>arreoladaniel9825@gmail.com</sub>
+
+</div>
