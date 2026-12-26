@@ -25,7 +25,7 @@ Construyo backends en **Python + FastAPI** con PostgreSQL, y apps en **Flutter**
 |---|---|
 | **Clase** | Backend developer |
 | **Compañero** | Mochi, la mascota virtual de mi agenda |
-| **En misión** | Mochi 1.13: recordatorios por adelantado y la nueva pantalla de Hoy |
+| **En misión** | Mochi 1.16 salió el 25 de diciembre; sigue el inicio de sesión con sincronización |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sec-misiones-dark.svg">
@@ -36,16 +36,18 @@ Construyo backends en **Python + FastAPI** con PostgreSQL, y apps en **Flutter**
 <tr>
 <td width="50%" valign="top">
 
+<a href="https://github.com/Dan13l-M/mochi-showcase">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quest-mochi-dark.svg">
   <img src="assets/quest-mochi-light.svg" width="100%" alt="Mochi, misión legendaria">
 </picture>
+</a>
 
-Agenda con mascota virtual que te recuerda tus pendientes. App **Flutter local-first** y un backend **FastAPI** que convierte un pedido como “rutina de pierna, 45 min, tengo mancuernas” en una tarea con subtareas, con códigos de invitación y límites diarios.
+Agenda para Android con mascota virtual que junta tareas, calendario, finanzas, medicamentos y gimnasio. App **Flutter local-first** con la base cifrada, cinco widgets en **Kotlin** y un backend **FastAPI** opcional que arma tareas con IA, con códigos de invitación y límites diarios.
 
-**Botín:** v1.13 · 353 commits · 78 PRs fusionados · 182 archivos de test en la app · API con mypy strict, Alembic y pytest
+**Botín:** v1.16 · 398 commits · 124 PRs fusionados · 260 archivos de test en la app y 25 en los widgets · API con mypy strict, Alembic y pytest
 
-<sub>Código privado</sub>
+<sub>[Capturas y arquitectura](https://github.com/Dan13l-M/mochi-showcase) · código privado</sub>
 
 </td>
 <td width="50%" valign="top">
@@ -120,7 +122,7 @@ Arreglos concretos en proyectos de otras personas, ajustados a cómo trabaja cad
   <img src="assets/sec-logros-light.svg" width="100%" alt="Logros">
 </picture>
 
-- **78 PRs fusionados** en Mochi y 24 en su API
+- **124 PRs fusionados** en Mochi y 26 en su API
 - **mypy strict** en la API de Mochi, sin excusas
 - **CI que bloquea el merge** en ToDo Fit Plus: pytest en el backend y tsc en la app
 - **PRs open source** enviados a Nous Research (hermes-agent) y a koni_archive
