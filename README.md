@@ -1,7 +1,10 @@
 <!-- Perfil Dan13l-M · "cuadritos": el nombre sale del grafo de contribuciones y Mochi está hecho de los mismos cuadros.
-     Los SVG de assets/ salen de tools/build_svgs.py. Cada imagen trae versión clara y oscura. -->
+     Los SVG de assets/ salen de tools/build_svgs.py. Cada imagen trae versión clara y oscura. La versión en inglés está en README_EN.md. -->
 
 <div align="center">
+
+<a href="https://github.com/Dan13l-M"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lang-es-on-dark.svg"><img src="assets/lang-es-on-light.svg" height="36" alt="Español (estás aquí)"></picture></a>
+<a href="https://github.com/Dan13l-M/Dan13l-M/blob/main/README_EN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lang-en-off-dark.svg"><img src="assets/lang-en-off-light.svg" height="36" alt="Read in English"></picture></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">

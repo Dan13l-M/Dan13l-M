@@ -74,7 +74,8 @@ F = {
     "★": ["00100", "00100", "11111", "01110", "01110", "11011", "10001"],
     "●": ["00000", "01110", "11111", "11111", "11111", "01110", "00000"],
 }
-ACCENTS = {"É": "E"}
+ACCENTS = {"É": ("E", "acute"), "Ñ": ("N", "tilde")}
+MARKS = {"acute": ((3, -2), (2, -1)), "tilde": ((1, -2), (2, -2), (4, -2), (0, -1), (3, -1))}
 
 
 def _px(x: float, y: float, s: float) -> str:
@@ -86,13 +87,13 @@ def pixel_text(s: str, x: float, y: float, px: float, fill: str) -> str:
     d = []
     for i, ch in enumerate(s.upper()):
         ox = x + i * 6 * px
-        rows = F.get(ACCENTS.get(ch, ch), F[" "])
+        rows = F.get(ACCENTS[ch][0] if ch in ACCENTS else ch, F[" "])
         for gy, row in enumerate(rows):
             for gx, b in enumerate(row):
                 if b == "1":
                     d.append(_px(ox + gx * px, y + gy * px, px))
-        if ch in ACCENTS:  # acento agudo encima
-            for gx, gy in ((3, -2), (2, -1)):
+        if ch in ACCENTS:  # acento o tilde encima
+            for gx, gy in MARKS[ACCENTS[ch][1]]:
                 d.append(_px(ox + gx * px, y + gy * px, px))
     return f'<path fill="{fill}" d="{"".join(d)}"/>'
 
@@ -122,7 +123,35 @@ MOCHI_COLORS = {"A": "#1C2A20", "B": "#347658", "C": "#6CBB95", "D": "#74BB93", 
 TINY = {
     "¡": ["#", ".", "#", "#", "#"], "!": ["#", "#", "#", ".", "#"],
     "H": ["#.#", "#.#", "###", "#.#", "#.#"], "O": ["###", "#.#", "#.#", "#.#", "###"],
-    "L": ["#..", "#..", "#..", "#..", "###"], "A": [".#.", "#.#", "###", "#.#", "#.#"],
+    "L": ["#..", "#..", "#..", "#..", "###"], "E": ["###", "#..", "##.", "#..", "###"], "A": [".#.", "#.#", "###", "#.#", "#.#"],
+}
+
+# ---------------------------------------------------------------- textos por idioma
+TEXT = {
+    "es": {
+        "head": ("Contribuciones", " en el último año"),
+        "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+        "days": ("Lun", "Mié", "Vie"),
+        "foot": "Cada cuadrito es un día programando.", "less": "Menos", "more": "Más",
+        "hello": "¡HOLA!",
+        "title": "Grafo de contribuciones del que se enciende el nombre Daniel, con Mochi hecho de cuadritos saludando: ¡Hola!",
+        "sections": {"misiones": "MISIONES", "inventario": "INVENTARIO", "logros": "LOGROS"},
+        "rarity": {"mochi": "★ LEGENDARIA", "todofit": "ÉPICA", "edumaestro": "RARA", "opensource": "● EN CURSO"},
+        "quest_alt": "misión", "collab": "¿QUIERES COLABORAR?",
+        "collab_alt": "¿Quieres colaborar? Mándame un correo",
+    },
+    "en": {
+        "head": ("Contributions", " in the last year"),
+        "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "days": ("Mon", "Wed", "Fri"),
+        "foot": "Every square is a day of coding.", "less": "Less", "more": "More",
+        "hello": "HELLO!",
+        "title": "Contribution graph where the name Daniel lights up, with Mochi made of the same squares waving: Hello!",
+        "sections": {"misiones": "QUESTS", "inventario": "INVENTORY", "logros": "ACHIEVEMENTS"},
+        "rarity": {"mochi": "★ LEGENDARY", "todofit": "EPIC", "edumaestro": "RARE", "opensource": "● IN PROGRESS"},
+        "quest_alt": "quest", "collab": "WANT TO COLLABORATE?",
+        "collab_alt": "Want to collaborate? Send me an email",
+    },
 }
 
 # ---------------------------------------------------------------- banner
@@ -134,7 +163,7 @@ HU = 15.4
 PAD, HEAD, FOOT = 16, 30, 34
 
 
-def banner(t: dict) -> str:
+def banner(t: dict, L: dict) -> str:
     w = (GUT + COLS + GAPC + MW) * U + 2 * PAD
     h = PAD + HEAD + HU * U + FOOT + PAD - 6
     ox, oy = PAD, PAD + HEAD                    # origen de la rejilla
@@ -162,13 +191,13 @@ def banner(t: dict) -> str:
     p: list[str] = []
     p.append(f'<rect x=".5" y=".5" width="{w-1:g}" height="{h-1:g}" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/>')
     p.append(f'<text x="{PAD}" y="{PAD+14}" font-family="{SANS}" font-size="14" fill="{t["text"]}">'
-             f'<tspan font-weight="600">Contribuciones</tspan> en el último año</text>')
+             f'<tspan font-weight="600">{L["head"][0]}</tspan>{L["head"][1]}</text>')
     p.append(label(w - PAD, PAD + 14, "2026", 12, "end"))
 
-    months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+    months = L["months"]
     for m, name in enumerate(months):
         p.append(label(ox + (GUT + m * COLS / 12) * U, oy + (TOPU - 0.5) * U, name, 11))
-    for r, name in ((1, "Lun"), (3, "Mié"), (5, "Vie")):
+    for r, name in zip((1, 3, 5), L["days"]):
         p.append(label(ox + (GUT - 0.4) * U, oy + (TOPU + r) * U + 9, name, 11, "end"))
 
     last = 0.0
@@ -209,7 +238,7 @@ def banner(t: dict) -> str:
     p.append(f'<g class="lid" opacity="0">{lids}</g>')
 
     # burbuja ¡HOLA!: debajo del grafo, a la izquierda de Mochi, con la colita hacia su boca
-    word2 = "¡HOLA!"
+    word2 = L["hello"]
     tw = sum(len(TINY[ch][0]) + 1 for ch in word2) - 1
     bw, bh, bp = tw + 6, 11, U / 2
     bx = mx - 0.3 * U - (bw + 2) * bp
@@ -237,12 +266,12 @@ def banner(t: dict) -> str:
 
     # pie: frase y leyenda Menos/Más
     fy = oy + HU * U + 22
-    p.append(label(PAD, fy, "Cada cuadrito es un día programando.", 12))
+    p.append(label(PAD, fy, L["foot"], 12))
     lx = w - PAD - 5 * 14 - 28
-    p.append(label(lx - 6, fy, "Menos", 11, "end"))
+    p.append(label(lx - 6, fy, L["less"], 11, "end"))
     for i in range(5):
         p.append(sq(lx + i * 14, fy - 9.5, cells[i]))
-    p.append(label(lx + 5 * 14 + 2, fy, "Más", 11))
+    p.append(label(lx + 5 * 14 + 2, fy, L["more"], 11))
 
     style = (
         "<style>@media (prefers-reduced-motion:no-preference){"
@@ -254,7 +283,7 @@ def banner(t: dict) -> str:
         "@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}"
         "@keyframes blink{0%{opacity:0}95%{opacity:1}100%{opacity:0}}}</style>"
     )
-    title = "Grafo de contribuciones del que se enciende el nombre Daniel, con Mochi hecho de cuadritos saludando: ¡Hola!"
+    title = L["title"]
     return svg(w, h, "".join(p), title, style)
 
 
@@ -268,7 +297,7 @@ def section(t: dict, label: str) -> str:
 
 
 # ---------------------------------------------------------------- encabezados de misión
-def quest(t: dict, title: str, rarity_key: str, rarity: str) -> str:
+def quest(t: dict, title: str, rarity_key: str, rarity: str, alt: str = "misión") -> str:
     w, h = 420, 44
     color = t["rarity"][rarity_key]
     p = [pixel_text(title, 2, 14, 3, t["text"])]
@@ -277,42 +306,66 @@ def quest(t: dict, title: str, rarity_key: str, rarity: str) -> str:
     p.append(f'<rect x="{cx:g}" y="9.5" width="{cw:g}" height="25" rx="12.5" fill="{color}" '
              f'fill-opacity=".13" stroke="{color}" stroke-opacity=".6"/>')
     p.append(pixel_text(rarity, cx + 10, 15, 2, color))
-    return svg(w, h, "".join(p), f"{title.capitalize()}, misión {rarity.strip('★● ').lower()}")
+    return svg(w, h, "".join(p), f"{title.capitalize()}, {alt} {rarity.strip('★● ').lower()}")
 
 
 # ---------------------------------------------------------------- colaborar
-def collab(t: dict) -> str:
+def collab(t: dict, L: dict) -> str:
     w, h = 880, 96
     p = [
         '<defs><linearGradient id="g" x1="0" y1="0" x2=".35" y2="1">'
         '<stop offset="0" stop-color="#123d10"/><stop offset=".55" stop-color="#0f380f"/></linearGradient></defs>',
         f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="url(#g)" stroke="#306230" stroke-width="2"/>',
-        pixel_text("¿QUIERES COLABORAR?", 40, 34, 4, "#e0f8d0"),
+        pixel_text(L["collab"], 40, 34, 4, "#e0f8d0"),
     ]
     for r, row in enumerate(MOCHI):  # Mochi chiquito en la esquina
         for c, ch in enumerate(row):
             if ch != ".":
                 p.append(f'<rect x="{w - 40 - 64 + c * 4}" y="{20 + r * 4}" width="4" height="4" fill="{MOCHI_COLORS[ch]}"/>')
-    return svg(w, h, "".join(p), "¿Quieres colaborar? Mándame un correo")
+    return svg(w, h, "".join(p), L["collab_alt"])
 
 
-SECTIONS = {"misiones": "MISIONES", "inventario": "INVENTARIO", "logros": "LOGROS"}
-QUESTS = {
-    "mochi": ("MOCHI", "leg", "★ LEGENDARIA"),
-    "todofit": ("TODO FIT PLUS", "epi", "ÉPICA"),
-    "edumaestro": ("EDUMAESTRO", "rar", "RARA"),
-    "opensource": ("OPEN SOURCE", "cur", "● EN CURSO"),
-}
+# ---------------------------------------------------------------- botones de idioma
+def lang_button(t: dict, label: str, active: bool) -> str:
+    """Botón tipo cuadrito. Cada idioma es su propia imagen para que cada una lleve su enlace."""
+    px = 2
+    w, h = 40 + text_width(label, px) + 22, 36
+    green = t["cells"][3] if t is THEMES["dark"] else t["cells"][4]
+    if active:
+        frame = f'<rect x="1" y="1" width="{w-2:g}" height="{h-2}" rx="7" fill="{green}"/>'
+        ink, sq = "#ffffff", ["#ffffff"] * 4
+        sq_op = ['.55', '.75', '.9', '1']
+    else:
+        frame = f'<rect x="1" y="1" width="{w-2:g}" height="{h-2}" rx="7" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>'
+        ink, sq = t["text"], t["cells"][1:5]
+        sq_op = ['1'] * 4
+    p = [frame]
+    for i in range(4):  # mini grafo 2x2
+        x, y = 14 + (i % 2) * 8, 10 + (i // 2) * 8
+        p.append(f'<rect x="{x}" y="{y}" width="6.5" height="6.5" rx="1.5" fill="{sq[i]}" opacity="{sq_op[i]}"/>')
+    p.append(pixel_text(label, 40, 11, px, ink))
+    return svg(w, h, "".join(p), label.capitalize())
+
+
+QUEST_TITLES = {"mochi": ("MOCHI", "leg"), "todofit": ("TODO FIT PLUS", "epi"),
+                "edumaestro": ("EDUMAESTRO", "rar"), "opensource": ("OPEN SOURCE", "cur")}
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for mode, t in THEMES.items():
-        files = {f"banner-{mode}.svg": banner(t), f"colaborar-{mode}.svg": collab(t)}
-        for key, label in SECTIONS.items():
-            files[f"sec-{key}-{mode}.svg"] = section(t, label)
-        for key, (title, rk, rarity) in QUESTS.items():
-            files[f"quest-{key}-{mode}.svg"] = quest(t, title, rk, rarity)
+        files = {}
+        for lang, L in TEXT.items():
+            sfx = "" if lang == "es" else "-en"   # el español conserva los nombres de siempre
+            files[f"banner{sfx}-{mode}.svg"] = banner(t, L)
+            files[f"colaborar{sfx}-{mode}.svg"] = collab(t, L)
+            for key, label in L["sections"].items():
+                files[f"sec-{key}{sfx}-{mode}.svg"] = section(t, label)
+            for key, (title, rk) in QUEST_TITLES.items():
+                files[f"quest-{key}{sfx}-{mode}.svg"] = quest(t, title, rk, L["rarity"][key], L["quest_alt"])
+        for lang, label in (("es", "ESPAÑOL"), ("en", "ENGLISH")):
+            files[f"lang-{lang}-on-{mode}.svg"] = lang_button(t, label, True)
+            files[f"lang-{lang}-off-{mode}.svg"] = lang_button(t, label, False)
         for name, body in files.items():
             (OUT / name).write_text(body, encoding="utf-8")
             print("escrito", name)
